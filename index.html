@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><title>Kafe reklamları portfoliosu</title>
+<meta name="claude:search" content="Portfolio of vertical video ads and posters for cafes and restaurants, in Azerbaijani. Shows a latte ad and an animated drinks menu as large playing videos, what can be ordered and how the work goes. Designer portfolio, showreel, studio landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#170703;color:#ffe9c9;font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(56px,8vw,110px) clamp(20px,5vw,72px)}
+.in{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr minmax(0,400px);gap:clamp(32px,7vw,110px);align-items:center}
+h1,h2{font:400 clamp(42px,7vw,92px)/1.12 Anton,Impact,sans-serif;margin:0 0 20px;text-wrap:balance}h2{font-size:clamp(36px,5vw,64px)}
+p{margin:0 0 18px;max-width:34em}video{display:block;width:100%;aspect-ratio:9/16;border-radius:6px;background:#000}
+a.b,button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;font:700 16px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.b{background:#ffe9c9;color:#170703;border-color:#ffe9c9;margin:6px 8px 8px 0}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:760px){.in{grid-template-columns:minmax(0,1fr)}video{max-width:360px;margin:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<section><div class="in"><div><h1>Kofeniz ekranda da iştah açsın</h1>
+<p>Kafe və restoranlar üçün qısa reklam videoları və posterlər hazırlayıram.</p>
+<a class="b" href="#k">İşlərə bax</a>
+<p style="margin-top:28px"><strong>Coffelin latte.</strong> Konsept reklam, 10 saniyə.</p>
+<button id="snd" aria-pressed="false">Səsi aç</button></div>
+<video id="v1" src="latte.mp4" poster="latte.jpg" autoplay muted loop playsinline aria-label="Coffelin latte reklamı"></video></div></section>
+<style>#k{background:#d98a35;color:#2b1002}#k .in{grid-template-columns:minmax(0,400px) 1fr}@media(max-width:760px){#k .in{grid-template-columns:minmax(0,1fr)}#k video{order:2}}</style>
+<section id="k"><div class="in"><video src="kolge.mp4" poster="kolge.jpg" autoplay muted loop playsinline aria-label="Kölgə kofe animasiyası"></video>
+<div><h2>Kölgən nə istəyir?</h2><p>Hər içkinin kölgəsi onu içən adamın xəyalına çevrilir: latte piano çalır, matça rəqs edir, çiyələk yenə uşaq olur.</p><p>Uydurma kafe üçün konsept. Eyni ideyanı sizin menyunuza uyğunlaşdırmaq olar.</p></div></div></section>
+<style>#s{background:#ffe9c9;color:#2b1002}#s ul{list-style:none;margin:0;padding:0;max-width:1180px;margin:auto}#s h2{max-width:1180px;margin:0 auto 28px}#s li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;padding:22px 0;border-top:2px solid #2b1002}#s b{font:400 clamp(26px,3.4vw,40px)/1.2 Anton,Impact,sans-serif}#s li p{margin:0;align-self:center}@media(max-width:760px){#s li{grid-template-columns:minmax(0,1fr)}}</style>
+<style>#y{background:#8d1734;color:#fff0f1}#y>*{max-width:1180px;margin-left:auto;margin-right:auto}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 28px}#g figure{margin:0}#g video{max-width:none}#g figcaption{font:400 28px/1.25 Anton,Impact,sans-serif;margin-top:14px;overflow-wrap:anywhere}</style>
+<section id="y" hidden><h2>Yeni işlər</h2><div id="g"></div></section>
+<section id="s"><h2>Nə sifariş edə bilərsiniz</h2><ul>
+<li><b>Reklam videosu</b><p>Bir içki və ya yemək üçün qısa şaquli video, adınız və sözünüzlə.</p></li>
+<li><b>Poster</b><p>Divar və vitrin üçün, çapa hazır A3 fayl.</p></li>
+<li><b>Mövsüm seriyası</b><p>Novruz, yay və ya yeni il üçün eyni üslubda bir neçə iş.</p></li></ul></section>
+
+<script>{const v=document.getElementById('v1'),b=document.getElementById('snd');b.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?'Səsi aç':'Səsi bağla';b.setAttribute('aria-pressed',!v.muted)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(x=>{x.autoplay=false;x.pause();x.controls=true})}
+// Repoya atılan hər yeni .mp4 faylı saytda özü görünür. Faylın adı işin adıdır.
+fetch('https://api.github.com/repos/agalarovaelyana02-pixel/ELYANE-/contents/').then(r=>r.ok?r.json():[]).then(l=>{
+ l.filter(f=>/\.mp4$/i.test(f.name)&&!['latte.mp4','kolge.mp4'].includes(f.name)).forEach(f=>{
+  const g=document.createElement('figure'),v=document.createElement('video'),c=document.createElement('figcaption');
+  v.src=encodeURIComponent(f.name)+'#t=0.1';v.controls=true;v.playsInline=true;v.preload='metadata';c.textContent=f.name.replace(/\.mp4$/i,'').replace(/[-_]+/g,' ');
+  g.append(v,c);document.getElementById('g').prepend(g);document.getElementById('y').hidden=false})}).catch(()=>{});
+</script>
+</body></html>
