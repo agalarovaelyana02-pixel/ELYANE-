@@ -25,7 +25,7 @@ a.b{background:#ffe9c9;color:#170703;border-color:#ffe9c9;margin:6px 8px 8px 0}:
 <section id="k"><div class="in"><video src="kolge.mp4" poster="kolge.jpg" autoplay muted loop playsinline aria-label="Kölgə kofe animasiyası"></video>
 <div><h2>Kölgən nə istəyir?</h2><p>Hər içkinin kölgəsi onu içən adamın xəyalına çevrilir: latte piano çalır, matça rəqs edir, çiyələk yenə uşaq olur.</p><p>Uydurma kafe üçün konsept. Eyni ideyanı sizin menyunuza uyğunlaşdırmaq olar.</p></div></div></section>
 <style>#s{background:#ffe9c9;color:#2b1002}#s ul{list-style:none;margin:0;padding:0;max-width:1180px;margin:auto}#s h2{max-width:1180px;margin:0 auto 28px}#s li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;padding:22px 0;border-top:2px solid #2b1002}#s b{font:400 clamp(26px,3.4vw,40px)/1.2 Anton,Impact,sans-serif}#s li p{margin:0;align-self:center}@media(max-width:760px){#s li{grid-template-columns:minmax(0,1fr)}}</style>
-<style>#y{background:#8d1734;color:#fff0f1}#y>*{max-width:1180px;margin-left:auto;margin-right:auto}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 28px}#g figure{margin:0}#g video{max-width:none}#g figcaption{font:400 28px/1.25 Anton,Impact,sans-serif;margin-top:14px;overflow-wrap:anywhere}</style>
+<style>#y{background:#8d1734;color:#fff0f1}#y>*{max-width:1180px;margin-left:auto;margin-right:auto}#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 28px}#g figure{margin:0}#g video{max-width:none;aspect-ratio:auto}#g .w{grid-column:1/-1}#g figcaption{font:400 28px/1.25 Anton,Impact,sans-serif;margin-top:14px;overflow-wrap:anywhere}</style>
 <section id="y" hidden><h2>Yeni işlər</h2><div id="g"></div></section>
 <section id="s"><h2>Nə sifariş edə bilərsiniz</h2><ul>
 <li><b>Reklam videosu</b><p>Bir içki və ya yemək üçün qısa şaquli video, adınız və sözünüzlə.</p></li>
@@ -39,6 +39,6 @@ fetch('https://api.github.com/repos/agalarovaelyana02-pixel/ELYANE-/contents/').
  l.filter(f=>/\.mp4$/i.test(f.name)&&!['latte.mp4','kolge.mp4'].includes(f.name)).forEach(f=>{
   const g=document.createElement('figure'),v=document.createElement('video'),c=document.createElement('figcaption');
   v.src=encodeURIComponent(f.name)+'#t=0.1';v.controls=true;v.playsInline=true;v.preload='metadata';c.textContent=f.name.replace(/\.mp4$/i,'').replace(/[-_]+/g,' ');
-  g.append(v,c);document.getElementById('g').prepend(g);document.getElementById('y').hidden=false})}).catch(()=>{});
+  v.onloadedmetadata=()=>g.classList.toggle('w',v.videoWidth>v.videoHeight);g.append(v,c);document.getElementById('g').prepend(g);document.getElementById('y').hidden=false})}).catch(()=>{});
 </script>
 </body></html>
